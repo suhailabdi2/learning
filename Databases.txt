@@ -1,0 +1,1 @@
+B-Tree = Balanced Tree, indicating the distance between each node and tree is consistent, The root and the parent node can have more than two children. 
