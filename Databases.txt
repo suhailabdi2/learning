@@ -1,1 +1,19 @@
-B-Tree = Balanced Tree, indicating the distance between each node and tree is consistent, The root and the parent node can have more than two children. 
+-B-Tree = Balanced Tree, indicating the distance between each node and tree is consistent, The root and the parent node can have more than two children. Minimizing the depth of the tree
+- #Main Aspects of B-Trees
+ - Node Flexibility : he ability of nodes having more than two children, varying from two to Maximum(M) defined by the tree order
+ - Height Management : Automatically adjusts to maintain a height of logMN, optimizing search operations
+ - Sorting Order : Maintains data in sorted order, ensuring the smallesst values are on the left and the largest on the right 
+ - Uniformity and Efficiency : all leaf nodes are on the same level, thus ensuring uniformity and consistency, and there are no empty subtrees above the leaf nodes
+ B-Trees are optimised for balance and retrival efficiency, making them suitable fo rsystems athat require frequent data insertions and retrivals, like database indices and filesystems. 
+ When a simple search is conducted w/o data indexes, the database defaults to a sequential scan, however with indexes, it is logarithmic. 
+ # How Postgres Stores Data 
+ -tablespace : a folder that stores your database files
+ 
+ 
+ -torn-write : when a process crashes halfway through writing a 16kb page to disk, the page is left in a mixed state as the first half holds new data and the second holds old data.
+ Write-Ahead Log : before making changes to the actal data, the system writes a detailed record of the intended action into a secure log on the disk 
+ 
+ #Page Headers
+ - Magic number : a fixed constant that if missing, the page is uninitialized or corrupt, 
+ - pageID : verifies whether the read landed where I wanted 
+ - page type : an enum e.g oxo1= internal node, oxo2= leaf node. 
