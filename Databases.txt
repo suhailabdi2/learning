@@ -13,7 +13,9 @@
  -torn-write : when a process crashes halfway through writing a 16kb page to disk, the page is left in a mixed state as the first half holds new data and the second holds old data.
  Write-Ahead Log : before making changes to the actal data, the system writes a detailed record of the intended action into a secure log on the disk 
  
- #Page Headers
+ -pages: fundamental units of transfer between disk and transfer. fixed-size block of data used to organize storage. contains headers, slot arrays, and data
+ 
+ #Page Headers : contains metadata
  - Magic number : a fixed constant that if missing, the page is uninitialized or corrupt, 
  - pageID : verifies whether the read landed where I wanted 
  - page type : an enum e.g oxo1= internal node, oxo2= leaf node. 
